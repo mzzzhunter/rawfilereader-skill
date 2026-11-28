@@ -1,0 +1,11 @@
+[project]
+name = "rawfilereader-skill"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["rawfilereader-python"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+rawfilereader-python = { path = "assets/rawfilereader-python", editable = true }

@@ -6,12 +6,20 @@ GitHub skill URL:
 
 https://github.com/mzzzhunter/rawfilereader-skill/tree/master/rawfilereader-skill
 
+## Runtime prerequisites
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) manages Python
+  3.12 and the locked Python dependencies in the installed skill directory.
+- [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) provides
+  CoreCLR for the bundled Thermo DLLs. Use the same architecture as Python.
+  Check the installed runtime with `dotnet --list-runtimes`.
+
 ## Install With a Prompt
 
 Copy and paste this prompt into Codex or Claude Code:
 
 ```text
-Install the rawfilereader-skill from https://github.com/mzzzhunter/rawfilereader-skill/tree/master/rawfilereader-skill as a personal skill. In Codex, use the skill installer. In Claude Code, copy the rawfilereader-skill directory, including all bundled assets, into ~/.claude/skills/rawfilereader-skill (on Windows, use %USERPROFILE%\.claude\skills\rawfilereader-skill). If the skill is already installed, ask before replacing it. Verify that SKILL.md and the bundled scripts and assets are present, then tell me whether I need to restart the app.
+Install the rawfilereader-skill from https://github.com/mzzzhunter/rawfilereader-skill/tree/master/rawfilereader-skill as a personal skill. In Codex, use the skill installer. In Claude Code, copy the rawfilereader-skill directory, including all bundled assets, into ~/.claude/skills/rawfilereader-skill (on Windows, use %USERPROFILE%\.claude\skills\rawfilereader-skill). If the skill is already installed, ask before replacing it. Verify that SKILL.md, pyproject.toml, uv.lock, and the bundled scripts and assets are present, then tell me whether I need to restart the app.
 ```
 
 ## Install From Codex
@@ -48,6 +56,20 @@ rm -rf .rawfilereader-skill-install
 
 Restart Claude Code after installing if the skill does not appear.
 
+## Run with uv
+
+From your working directory, run an analysis script with the installed skill's
+environment:
+
+```text
+uv run --project "<installed-skill-dir>" --locked python "<analysis-script.py>"
+```
+
+Replace the placeholders with the installed skill directory and your script
+path. The first run creates a local `.venv` and may download Python and its
+dependencies. The adapter uses the bundled Thermo DLLs by default. Existing
+manual workflows can still use `scripts/stage_rawfilereader.py`.
+
 ## Example Usage
 
 After installing, paste one of these prompts into Codex or Claude Code. Replace the example paths with your own Thermo `.raw` file and output directory. Keep data files outside the skill folder.
@@ -55,7 +77,7 @@ After installing, paste one of these prompts into Codex or Claude Code. Replace 
 ### Inspect a RAW file
 
 ```text
-Use the rawfilereader-skill to inspect /path/to/sample.raw. Report the file metadata, scan range, and first five scan filters. Stage the bundled adapter in my working directory and check the Python and .NET requirements before reading the file.
+Use the rawfilereader-skill to inspect /path/to/sample.raw. Report the file metadata, scan range, and first five scan filters. Use the skill's locked uv environment and check the .NET runtime before reading the file.
 ```
 
 ### Export a total ion chromatogram

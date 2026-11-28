@@ -4,6 +4,8 @@ Source repository: `https://github.com/mzzzhunter/RawFileReaderPyAdapter`
 
 Fetched commit: `c5443518c1f1182b00cf8e05686a6cb989c4aea4`
 
+The skill adds a DLL search path in the vendored loader for the editable installation managed by uv.
+
 Bundled package files:
 
 - `assets/rawfilereader-python/setup.py`

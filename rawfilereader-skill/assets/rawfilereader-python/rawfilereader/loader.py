@@ -46,6 +46,7 @@ def _find_libs_dir() -> Optional[Path]:
 
     # 2. Relative to this file (packaged alongside the adapter)
     candidates = [
+        Path(__file__).resolve().parents[2] / "libs" / "Net8" / "Assemblies",
         Path(__file__).parent.parent / "lib" / "Net8" / "Assemblies",
         Path(__file__).parent.parent / "libs" / "Net8" / "Assemblies",
         Path(__file__).parent.parent / "libs",

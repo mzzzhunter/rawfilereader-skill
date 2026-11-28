@@ -9,24 +9,21 @@ description: Read Thermo Fisher Scientific .raw mass-spectrometry files from Pyt
 
 Use this skill when working with Thermo `.raw` mass-spectrometry files from Python.
 
-1. Stage the bundled adapter into a working directory:
+Check that `uv` and a compatible .NET 8 runtime are available. Save analysis
+scripts in the user's working directory and run them from there:
 
-```powershell
-python <skill>/scripts/stage_rawfilereader.py --target <workdir>
+```text
+uv run --project "<installed-skill-dir>" --locked python "<analysis-script.py>"
 ```
 
-2. Install the Python dependency in the active environment if needed:
-
-```powershell
-python -m pip install pythonnet>=3.0.3
-```
-
-3. Use the printed `RAWFILEREADER_LIBS` value, or pass `libs_dir` explicitly:
+Replace both placeholders with actual paths. The first run creates the skill's
+`.venv` and may download Python 3.12 and its dependencies. The adapter loads the
+bundled DLLs automatically. For example:
 
 ```python
 from rawfilereader import RawFileAdapter
 
-with RawFileAdapter("sample.raw", libs_dir=r"<skill>\assets\libs\Net8\Assemblies") as rf:
+with RawFileAdapter("sample.raw") as rf:
     info = rf.get_file_info()
     first_scan, last_scan = rf.get_scan_range()
     centroid = rf.get_centroid_stream(first_scan)
@@ -37,16 +34,16 @@ with RawFileAdapter("sample.raw", libs_dir=r"<skill>\assets\libs\Net8\Assemblies
 - `assets/rawfilereader-python/` contains a vendored snapshot of `mzzzhunter/RawFileReaderPyAdapter`.
 - `assets/libs/Net8/Assemblies/` contains the bundled RawFileReader DLL assets expected by the adapter.
 - `references/upstream-snapshot.md` records the upstream commit and asset inventory.
-- `scripts/stage_rawfilereader.py` copies the vendored package into a target directory and prints the environment values needed to use it.
+- `scripts/stage_rawfilereader.py` supports the legacy workflow by copying the adapter into a target directory and printing environment settings.
 - `examples/method-section-summary/` contains an example subskill for turning extracted LC-MS method metadata into journal/thesis methods prose.
 
 ## Workflow
 
-- Prefer staging the adapter into the user's current project or a temporary workspace rather than editing the skill assets directly.
-- Set `RAWFILEREADER_LIBS` to the bundled `assets/libs/Net8/Assemblies` directory unless the user provides a different DLL location.
+- Run analysis scripts with the installed skill's locked `uv` project.
+- For a custom DLL directory, set `RAWFILEREADER_LIBS` or pass `libs_dir=` explicitly.
 - Keep `.raw` files outside the skill folder; they are user data, not skill assets.
 - Use `RawFileAdapter` as a context manager so the underlying .NET file handle is disposed.
-- If imports fail before opening a file, check `pythonnet` and the local .NET runtime first. If opening fails, check the `.raw` path and whether the file is still being acquired.
+- If the adapter import fails, check the skill path and run through `uv`. If CoreCLR fails to start, check the local .NET runtime. If opening fails, check the `.raw` path and whether the file is still being acquired.
 
 ## Common Tasks
 
